@@ -120,7 +120,7 @@ streamlit run app.py
 ## Tautan terkait
 - Hugging Face Hub: https://huggingface.co/Saikiii-skert/mbg-indobert
 - Repositori GitHub: https://github.com/Saikiii-skert/mbg-insight
-- Postingan LinkedIn: *(diisi setelah publikasi)*
+- Postingan LinkedIn: https://lnkd.in/p/g82NGRYf
 
 ## Acknowledgments
 - Repositori [notlnss/Youtube_MBG_Sentiment_Analysis](https://github.com/notlnss/Youtube_MBG_Sentiment_Analysis) dipakai sebagai referensi implementasi. Tidak ada kode maupun hasil eksperimen yang disalin. Satu ide yang diadopsi: tabel hasil analisis massal diurutkan menurut tingkat keyakinan. Analisis lengkap dan pelajaran yang diambil (misalnya tidak menampilkan exception mentah, membaca label dari config model, dan menyembunyikan nama penulis komentar) ada di [docs/REFERENCE_ANALYSIS.md](docs/REFERENCE_ANALYSIS.md).
