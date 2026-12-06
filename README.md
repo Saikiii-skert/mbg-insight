@@ -119,7 +119,7 @@ streamlit run app.py
 - Sekitar 15% baris data uji ditulis oleh komentator yang juga muncul di data latih.
 
 ## Tautan terkait
-- Hugging Face Hub: https://huggingface.co/perkedelkentang/mbg-indobert
+- Hugging Face Hub: https://huggingface.co/Saikiii-skert/mbg-indobert
 - Repositori GitHub: https://github.com/honeypotatopie/mbg-insight
 - Postingan LinkedIn: *(diisi setelah publikasi)*
 
