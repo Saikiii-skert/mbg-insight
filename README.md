@@ -76,12 +76,11 @@ Baseline dan IndoBERT dievaluasi pada data uji yang sama (750 komentar, dievalua
 
 Confusion matrix IndoBERT-lite pada data uji:
 
-![Confusion matrix IndoBERT-lite](assets/cm_indobert.png)
+![Confusion matrix IndoBERT-lite](assets/Confusion_matrix_IndoBERT-lite.png)
 
 Confusion matrix baseline TF-IDF + LR (balanced):
 
-![Baseline confusion matrix](assets/cm_baseline.png)
-
+![Baseline confusion matrix](assets/Baseline_confusion_matrix.png)
 ## Struktur repositori
 ```
 mbg-insight/
