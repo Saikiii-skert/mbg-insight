@@ -120,7 +120,7 @@ streamlit run app.py
 
 ## Tautan terkait
 - Hugging Face Hub: https://huggingface.co/Saikiii-skert/mbg-indobert
-- Repositori GitHub: https://github.com/honeypotatopie/mbg-insight
+- Repositori GitHub: https://github.com/Saikiii-skert/mbg-insight
 - Postingan LinkedIn: *(diisi setelah publikasi)*
 
 ## Acknowledgments
