@@ -13,7 +13,7 @@ Lembaga kajian kebijakan publik perlu memantau respons masyarakat terhadap progr
 **Tujuan.** Membangun model klasifikasi sentimen tiga kelas dengan Macro F1 sebagai metrik utama, membandingkannya dengan baseline, lalu menerbitkannya sebagai aplikasi web publik.
 
 ## Demo
-- Aplikasi Streamlit: https://honeypotatopie-mbg-insight.streamlit.app
+- Aplikasi Streamlit: https://mbg-insight-qt7usv2ndxakn4kmozy8qg.streamlit.app/
 
 ![Demo MBG Insight](assets/demo.png)
 
