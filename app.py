@@ -1,25 +1,15 @@
-import re
 import streamlit as st
 from transformers import pipeline
 
-MODEL_REPO = "perkedelkentang/mbg-indobert"
+import mbg_core as core
+
+MODEL_REPO = "Saikiii-skert/mbg-indobert"
 MAX_LEN = 128
 
 st.set_page_config(page_title="MBG Insight", page_icon="🍱")
 
 st.title("MBG Insight")
 st.write("Analisis sentimen komentar berbahasa Indonesia terhadap Program Makan Bergizi Gratis (MBG).")
-
-
-def normalize_text(t):
-    # Versi sederhana. Idealnya samakan dengan mbg_core.normalize_text
-    # dari notebook pelatihan.
-    t = str(t).lower()
-    t = re.sub(r"http\S+|www\.\S+", " ", t)
-    t = re.sub(r"@\w+", " ", t)
-    t = t.replace("#", " ")
-    t = re.sub(r"\s+", " ", t).strip()
-    return t
 
 
 @st.cache_resource
@@ -48,21 +38,20 @@ teks = st.text_area(
 )
 
 if st.button("Analisis Sentimen"):
-    bersih = normalize_text(teks)
+    cek = core.check_input(teks)
 
-    if len(bersih) == 0:
-        st.warning("Komentar masih kosong. Silakan ketik atau pilih contoh komentar terlebih dahulu.")
+    if not cek.ok:
+        st.warning(cek.message)
     else:
-        jumlah_kata = len(bersih.split())
-        if jumlah_kata < 2:
-            st.info("Teks sangat pendek (satu kata). Hasil prediksi bisa kurang andal, sebaiknya gunakan kalimat yang lebih lengkap.")
+        if cek.level == "warning":
+            st.info(cek.message)
 
         try:
-            n_token = len(clf.tokenizer(bersih, truncation=False)["input_ids"])
+            n_token = len(clf.tokenizer(cek.text, truncation=False)["input_ids"])
             if n_token > MAX_LEN:
-                st.info(f"Teks sangat panjang ({n_token} token). Hanya {MAX_LEN} token pertama yang dianalisis.")
+                st.info(f"Komentar mencapai {n_token} token. Hanya {MAX_LEN} token pertama yang dianalisis.")
 
-            hasil = clf(bersih, truncation=True, max_length=MAX_LEN)[0]
+            hasil = clf(cek.text, truncation=True, max_length=MAX_LEN)[0]
             hasil = sorted(hasil, key=lambda x: x["score"], reverse=True)
 
             st.subheader("Hasil")
@@ -87,10 +76,11 @@ Seluruh komentar berasal dari satu video YouTube.
 
 **Model**
 IndoBERT-lite (`indobenchmark/indobert-lite-base-p1`) yang di-fine-tune untuk tiga kelas:
-Negatif, Netral, dan Positif. Bobot model disimpan di Hugging Face Hub (`perkedelkentang/mbg-indobert`).
+Negatif, Netral, dan Positif. Bobot model disimpan di Hugging Face Hub (`Saikiii-skert/mbg-indobert`).
 
 **Kinerja pada data uji (n = 750)**
-Accuracy 0,7773 dan Macro F1 0,6806. Kelas Netral adalah kelas yang paling sulit dikenali.
+Accuracy 0,7800 dan Macro F1 0,6836. F1 per kelas: Negatif 0,8502, Netral 0,4785, Positif 0,7221.
+Kelas Netral adalah kelas yang paling sulit dikenali.
 
 **Keterbatasan**
 - Sulit mengenali sarkasme, bahasa gaul baru, dan komentar bersentimen campuran.

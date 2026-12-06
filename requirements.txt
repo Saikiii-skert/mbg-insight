@@ -2,3 +2,5 @@ streamlit
 transformers
 torch
 sentencepiece
+pandas
+numpy

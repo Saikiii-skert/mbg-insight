@@ -16,28 +16,37 @@ Proyek ini membangun model yang mengklasifikasikan komentar ke tiga kelas sentim
 ## Dataset
 - Nama: Indonesian YouTube Comments: MBG Program
 - Penyusun: dzikriraihan (Kaggle)
-- Tautan: https://www.kaggle.com/datasets/dzikriraihan/indonesian-youtube-commentsmbg-program
+- Tautan: https://www.kaggle.com/datasets/dzikriraihan/indonesian-youtube-comments-mbg-program
 - Berkas: `comment_sentiment.csv`
 - Lisensi: [isi sesuai halaman dataset di Kaggle]
-- Tanggal akses: 5 Desember 2026
-- Catatan: setelah penghapusan duplikat tersisa 4.996 komentar, dibagi stratified 70/15/15
-  (seed 42). Label dataset tampaknya dihasilkan model otomatis (ada kolom Confidence Score),
-  dan seluruh komentar berasal dari satu video YouTube.
+- Tanggal akses: 6 Desember 2026
+- Jumlah data: 5.035 baris mentah, 4.996 setelah penghapusan duplikat (39 duplikat).
+- Kelas: Negatif 3.446, Netral 420, Positif 1.130 (rasio kelas terbesar : terkecil sekitar 8,2).
+- Pembagian stratified 70/15/15 dengan seed 42: latih 3.496, validasi 750, uji 750.
+- Catatan: label dataset tampaknya dihasilkan model otomatis (ada kolom Confidence Score),
+  dan seluruh komentar berasal dari satu video YouTube. Kolom identitas komentator tidak dipakai.
 
 ## Metodologi
-- Preprocessing: [isi sesuai notebook: pembersihan baris kosong dan duplikat, normalisasi teks]
-- Model dasar: `indobenchmark/indobert-lite-base-p1`
-- Penanganan ketidakseimbangan kelas: class weights (`balanced`)
-- Pelatihan: learning rate 2e-5, batch 32, max length 128, weight decay 0,01,
-  epoch terbaik 4 (dipilih berdasarkan Macro F1 validasi)
+- Preprocessing: normalisasi minimal di `mbg_core.py` (decode HTML, NFKC, hapus URL,
+  mention diganti `@user`, emoji umum diganti nama deskriptifnya, huruf berulang dipangkas).
+  Fungsi yang sama dipakai di notebook dan di aplikasi.
+- Model dasar: `indobenchmark/indobert-lite-base-p1`, panjang maksimal 128 token
+  (menampung 95,5% komentar tanpa terpotong).
+- Penanganan ketidakseimbangan kelas: class weights (`balanced`). Konfigurasi terpilih
+  berdasarkan Macro F1 data validasi (eksperimen E5).
+- Pelatihan: learning rate 2e-5, batch 32, weight decay 0,01, warmup 0,1, epoch terbaik 4,
+  seed 42. Data uji hanya dipakai sekali untuk evaluasi akhir.
 
 ## Hasil evaluasi (data uji, n = 750)
 | Model | Accuracy | Macro F1 |
 |---|---|---|
-| IndoBERT-lite | 0,7773 | 0,6806 |
+| IndoBERT-lite (E5) | 0,7800 | 0,6836 |
 | TF-IDF + Logistic Regression (baseline) | 0,7653 | 0,6461 |
+| Majority class | 0,6893 | 0,2720 |
 
-F1 per kelas (IndoBERT): Negatif 0,8485, Netral 0,4785, Positif 0,7147.
+F1 per kelas (IndoBERT): Negatif 0,8502, Netral 0,4785, Positif 0,7221.
+Kesalahan yang paling sering: Negatif diprediksi Netral (51), Negatif diprediksi Positif (46),
+dan Positif diprediksi Negatif (34).
 
 Confusion Matrix: ![Confusion Matrix](assets/confusion_matrix.png)
 
@@ -48,5 +57,5 @@ streamlit run app.py
 ```
 
 ## Tautan terkait
-- Hugging Face Hub: https://huggingface.co/perkedelkentang/mbg-indobert
+- Hugging Face Hub: https://huggingface.co/Saikiii-skert/mbg-indobert
 - Postingan LinkedIn: [isi tautan postingan]
