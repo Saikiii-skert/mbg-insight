@@ -44,8 +44,8 @@ Fitur aplikasi: analisis satu komentar (label, tingkat keyakinan, peluang tiap k
 - Seluruh komentar berasal dari **1 video** dengan 4.431 komentator.
 - Label tampaknya dihasilkan model otomatis (ada kolom `Confidence Score`). Sebanyak 452 baris memiliki confidence < 0,6, dan rata-rata confidence kelas neutral hanya 0,778.
 
-![Distribusi sentimen](assets/sentiment_distribution.png)
-![Panjang per sentimen](assets/length_by_sentiment.png)
+![Panjang Komentar](assets/panjang_komentar.png)
+![Distribusi Sentimen](assets/distribusi_sentimen.png)
 
 ## Metodologi
 1. **Preprocessing minimal yang ramah BERT** ([`mbg_core.normalize_text`](mbg_core.py)): decode entitas HTML, NFKC, hapus URL, mention → `@user`, emoji yang sering muncul → nama deskriptif, huruf berulang ≥4 dipangkas jadi 3. **Tanpa** stemming, tanpa penghapusan stopword (kata negasi tetap utuh), tanpa penghapusan tanda baca. Fungsi yang sama dipakai notebook dan aplikasi.
