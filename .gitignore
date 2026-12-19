@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Jupyter / Colab
+.ipynb_checkpoints/
+
+# Model hasil pelatihan: disimpan di Hugging Face Hub, bukan di GitHub
+outputs/mbg-indobert/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Dataset: lisensi belum terverifikasi, unduh sendiri dari Kaggle
+comment_sentiment.csv
+*.xlsx
+
+# Rahasia (jangan pernah di-commit)
+.env
+.streamlit/secrets.toml
+*token*.txt
+
+# Sistem operasi / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

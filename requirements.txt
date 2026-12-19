@@ -1,0 +1,10 @@
+# Versi dipin sesuai lingkungan pelatihan di notebook (sel "Import Libraries").
+# Python yang disarankan di Streamlit Community Cloud: 3.11
+--extra-index-url https://download.pytorch.org/whl/cpu
+streamlit==1.68.0
+torch==2.14.1
+transformers==5.24.1
+pandas
+numpy
+altair
+scikit-learn
